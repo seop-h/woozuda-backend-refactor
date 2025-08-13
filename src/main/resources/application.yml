@@ -21,6 +21,9 @@ spring:
 
   jwt:
     secret: "${jwt_hashcode}"
+    access-ttl: 180
+  auth:
+    refresh-ttl: 604800
 
   security:
     oauth2:
