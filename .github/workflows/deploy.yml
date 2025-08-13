@@ -3,7 +3,7 @@ name: Deploy to Test Environment
 on:
   push:
     branches:
-      - main
+      - v1
 
 env:
   IMAGE_TAG: latest
@@ -11,7 +11,6 @@ env:
 jobs:
   # 1. ECR에 도커 이미지 푸시 | S3에 배포 스크립트 및 CodeDeploy appspec.yml 업로드
   upload-files:
-    if: github.repository == 'seop-h/woozuda-backend' # fork 받은 리포지토리인지 확인
     runs-on: ubuntu-latest
 
     steps:
